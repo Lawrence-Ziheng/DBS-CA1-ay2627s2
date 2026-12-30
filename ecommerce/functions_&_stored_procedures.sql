@@ -278,3 +278,228 @@ BEGIN
 
 END;
 $$;
+
+-- Comment Management
+-- 1. Create Comment
+
+CREATE OR REPLACE FUNCTION public.create_comment(
+    p_member_id INTEGER,
+    p_review_id INTEGER,
+    p_comment_text TEXT,
+    p_parent_comment_id INTEGER DEFAULT NULL
+)
+RETURNS INTEGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_review_owner_id INTEGER;
+    v_parent_member_id INTEGER;
+    v_comment_id INTEGER;
+BEGIN
+
+    -- 1. Validate member
+    IF NOT EXISTS (
+        SELECT 1
+        FROM public.member
+        WHERE id = p_member_id
+    ) THEN
+        RAISE EXCEPTION 'Member does not exist.';
+    END IF;
+
+    -- 2. Retrieve review owner
+    SELECT member_id
+    INTO v_review_owner_id
+    FROM public.review
+    WHERE id = p_review_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Review does not exist.';
+    END IF;
+
+    -- 3. Validate comment text
+    IF p_comment_text IS NULL
+       OR p_comment_text !~ '[^[:space:]]' THEN
+        RAISE EXCEPTION
+            'Comment text cannot be empty.';
+    END IF;
+
+    -- 4. Validate top-level comment
+    IF p_parent_comment_id IS NULL THEN
+
+        IF p_member_id = v_review_owner_id THEN
+            RAISE EXCEPTION
+                'You cannot comment directly on your own review.';
+        END IF;
+
+    ELSE
+
+        -- 5. Validate parent comment
+        SELECT member_id
+        INTO v_parent_member_id
+        FROM public.comment
+        WHERE id = p_parent_comment_id
+          AND review_id = p_review_id
+          AND deleted_at IS NULL;
+
+        IF NOT FOUND THEN
+            RAISE EXCEPTION
+                'Parent comment does not exist or is invalid.';
+        END IF;
+
+        -- 6. Validate reply permission
+        IF p_member_id <> v_review_owner_id THEN
+            RAISE EXCEPTION
+                'Only the review owner can reply to comments.';
+        END IF;
+
+        IF v_parent_member_id = p_member_id THEN
+            RAISE EXCEPTION
+                'You cannot reply to your own comment.';
+        END IF;
+
+    END IF;
+
+    -- 7. Insert comment
+    INSERT INTO public.comment (
+        review_id,
+        member_id,
+        parent_comment_id,
+        comment_text,
+        created_at
+    )
+    VALUES (
+        p_review_id,
+        p_member_id,
+        p_parent_comment_id,
+        p_comment_text,
+        CURRENT_TIMESTAMP
+    )
+    RETURNING id INTO v_comment_id;
+
+    RETURN v_comment_id;
+
+END;
+$$;
+
+-- 2. Retrieve Comments
+
+CREATE OR REPLACE FUNCTION public.get_comments(
+    p_review_id INTEGER
+)
+RETURNS TABLE (
+    comment_id INTEGER,
+    review_id INTEGER,
+    member_id INTEGER,
+    username VARCHAR,
+    parent_comment_id INTEGER,
+    comment_text TEXT,
+    created_at TIMESTAMP,
+    is_deleted BOOLEAN
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    -- 1. Validate review
+    IF NOT EXISTS (
+        SELECT 1
+        FROM public.review AS r
+        WHERE r.id = p_review_id
+    ) THEN
+        RAISE EXCEPTION 'Review does not exist.';
+    END IF;
+
+    -- 2. Retrieve comments and replies
+    RETURN QUERY
+    SELECT
+        c.id,
+        c.review_id,
+        c.member_id,
+        m.username,
+        c.parent_comment_id,
+        CASE
+            WHEN c.deleted_at IS NOT NULL
+                THEN '[Deleted comment]'
+            ELSE c.comment_text
+        END,
+        c.created_at::TIMESTAMP,
+        (c.deleted_at IS NOT NULL)
+    FROM public.comment AS c
+    JOIN public.member AS m
+        ON c.member_id = m.id
+    WHERE c.review_id = p_review_id
+    ORDER BY c.created_at ASC, c.id ASC;
+
+END;
+$$;
+
+-- 3. Delete Comment
+
+CREATE OR REPLACE FUNCTION public.delete_comment(
+    p_member_id INTEGER,
+    p_comment_id INTEGER
+)
+RETURNS INTEGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_comment_id INTEGER;
+BEGIN
+
+    -- 1. Validate member
+    IF NOT EXISTS (
+        SELECT 1
+        FROM public.member
+        WHERE id = p_member_id
+    ) THEN
+        RAISE EXCEPTION 'Member does not exist.';
+    END IF;
+
+    -- 2. Validate comment
+    IF NOT EXISTS (
+        SELECT 1
+        FROM public.comment
+        WHERE id = p_comment_id
+    ) THEN
+        RAISE EXCEPTION 'Comment does not exist.';
+    END IF;
+
+    -- 3. Validate ownership
+    IF NOT EXISTS (
+        SELECT 1
+        FROM public.comment
+        WHERE id = p_comment_id
+          AND member_id = p_member_id
+    ) THEN
+        RAISE EXCEPTION
+            'You can only delete your own comments.';
+    END IF;
+
+    -- 4. Prevent duplicate deletion
+    IF EXISTS (
+        SELECT 1
+        FROM public.comment
+        WHERE id = p_comment_id
+          AND deleted_at IS NOT NULL
+    ) THEN
+        RAISE EXCEPTION
+            'Comment has already been deleted.';
+    END IF;
+
+    -- 5. Soft delete comment
+    UPDATE public.comment
+    SET deleted_at = CURRENT_TIMESTAMP
+    WHERE id = p_comment_id
+      AND member_id = p_member_id
+      AND deleted_at IS NULL
+    RETURNING id INTO v_comment_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION
+            'Comment could not be deleted.';
+    END IF;
+
+    RETURN v_comment_id;
+
+END;
+$$;
