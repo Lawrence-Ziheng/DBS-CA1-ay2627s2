@@ -79,6 +79,57 @@
       <div class="product-card skeleton"></div>
     </div>
 
+
+<!-- Product Details and Reviews -->
+<section id="productDetail" class="product-detail hidden">
+
+  <button
+    type="button"
+    class="btn-back"
+    onclick="backToProducts()"
+  >
+    ← Back to Products
+  </button>
+
+  <div id="detailMessage"
+       class="message hidden"
+       role="status"
+       aria-live="polite">
+  </div>
+
+  <!-- Selected Product -->
+  <div class="detail-product">
+    <div class="detail-product-icon">🍶</div>
+
+    <div class="detail-product-info">
+      <h2 id="detailProductName"></h2>
+      <p id="detailProductDescription"></p>
+      <p id="detailProductPrice"></p>
+
+      <button
+        type="button"
+        id="detailReviewButton"
+        class="btn-review"
+      >
+        ✍️ Write a Review
+      </button>
+    </div>
+  </div>
+
+  <!-- Customer Reviews -->
+  <div class="reviews-section">
+
+    <h2>Customer Reviews</h2>
+
+    <p id="detailReviewCount"></p>
+
+    <div id="detailReviews"></div>
+
+  </div>
+
+</section>
+
+
   </main>
 
   <footer class="footer">

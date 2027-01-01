@@ -319,3 +319,357 @@ body {
 
 .no-results-icon { font-size: 3rem; margin-bottom: 12px; }
 .no-results h3 { font-size: 1.1rem; margin-bottom: 6px; color: #555; }
+
+
+/* =============================================================
+   Product Details and Comments
+   ============================================================= */
+
+/* View Reviews Button */
+
+.btn-view-reviews {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #eef6ff;
+  color: #1b6ca8;
+  border: 1px solid #b8d8ee;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-view-reviews:hover {
+  background: #dceeff;
+}
+
+/* Product Detail */
+
+.product-detail {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.btn-back {
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  background: #fff;
+  color: #1b6ca8;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-back:hover {
+  background: #eef6ff;
+}
+
+.detail-product {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 28px;
+}
+
+.detail-product-icon {
+  width: 160px;
+  min-width: 160px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8f4fd, #d1ecf1);
+  border-radius: 12px;
+  font-size: 5rem;
+}
+
+.detail-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-product-info h2 {
+  color: #163b57;
+  margin-bottom: 12px;
+}
+
+#detailProductDescription {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+#detailProductPrice {
+  color: #1b6ca8;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.detail-product-info .btn-review {
+  max-width: 220px;
+}
+
+/* Customer Reviews */
+
+.reviews-section > h2 {
+  color: #163b57;
+  margin-bottom: 8px;
+}
+
+#detailReviewCount {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.detail-review-card {
+  background: #fff;
+  padding: 24px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.review-header strong {
+  color: #163b57;
+  overflow-wrap: anywhere;
+}
+
+.detail-rating {
+  color: #e6a700;
+  font-size: 1.3rem;
+  white-space: nowrap;
+}
+
+.detail-review-text {
+  color: #334155;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.detail-date {
+  color: #64748b;
+  font-size: 0.78rem;
+  margin-top: 8px;
+}
+
+.empty-reviews {
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+  background: #fff;
+  border-radius: 12px;
+}
+
+/* Comments */
+
+.comments-section {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+.comments-section h3 {
+  font-size: 1rem;
+  color: #475569;
+  margin-bottom: 14px;
+}
+
+.comment-card {
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #f4f7fb;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.comment-header strong {
+  color: #163b57;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.comment-text {
+  color: #334155;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.author-badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+}
+
+.empty-comments {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  padding: 8px 0;
+}
+
+.deleted-comment {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Nested Replies */
+
+.nested-replies {
+  margin-top: 14px;
+  margin-left: 18px;
+  padding-left: 14px;
+  border-left: 3px solid #cbd5e1;
+}
+
+.nested-replies .comment-card {
+  background: #fff;
+}
+
+/* Comment Forms */
+
+.comment-form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.comment-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  resize: vertical;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.comment-form textarea:focus {
+  outline: none;
+  border-color: #1b6ca8;
+}
+
+.reply-form {
+  margin-top: 12px;
+}
+
+.btn-post-comment {
+  background: #1b6ca8;
+  color: #fff;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-post-comment:hover {
+  background: #0f4c75;
+}
+
+/* Comment Actions */
+
+.comment-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.btn-reply,
+.btn-delete-comment {
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reply {
+  color: #1b6ca8;
+}
+
+.btn-delete-comment {
+  color: #dc2626;
+}
+
+.btn-reply:hover,
+.btn-delete-comment:hover {
+  text-decoration: underline;
+}
+
+.product-detail button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success Message */
+
+.message.success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 600px) {
+  .detail-product {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+
+  .detail-product-icon {
+    width: 100%;
+    min-width: 0;
+    height: 150px;
+  }
+
+  .detail-review-card {
+    padding: 16px;
+  }
+
+  .nested-replies {
+    margin-left: 8px;
+    padding-left: 8px;
+  }
+}
+
+/* Ensure hidden sections remain hidden */
+
+.hidden {
+  display: none !important;
+}
