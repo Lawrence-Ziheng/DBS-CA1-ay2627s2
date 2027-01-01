@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Review – HydroMax Shop</title>
+
+  <link rel="stylesheet" href="/product/retrieve/style.css"/>
+
+  <style>
+    .delete-card {
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .review-details {
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .review-details h3 {
+      color: #163b57;
+      margin-bottom: 12px;
+    }
+
+    .review-rating {
+      color: #e6a700;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .review-text {
+      color: #334155;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .review-date {
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-delete {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      background: #dc2626;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn-delete:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-cancel {
+      color: #475569;
+      text-decoration: none;
+      padding: 12px;
+    }
+
+    #message {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">💧</span>
+      <span>HydroMax Shop</span>
+    </div>
+
+    <div class="nav-links">
+      <span class="nav-welcome">
+        Welcome, <strong id="navUsername">User</strong>
+      </span>
+
+      <a href="/product/retrieve" class="nav-link">
+        Products
+      </a>
+
+      <a href="/review/retrieve/all" class="nav-link">
+        My Reviews
+      </a>
+
+      <button class="btn-logout" onclick="logout()">
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Delete Review</h1>
+      <p>Remove your product review</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="delete-card">
+
+      <div id="message" class="message hidden"
+           role="status" aria-live="polite"></div>
+
+      <div class="warning-box">
+        <strong>Are you sure you want to delete this review?</strong>
+
+        <p>
+          This action cannot be undone.
+          All comments associated with this review
+          will also be deleted.
+        </p>
+      </div>
+
+      <!-- Review Details -->
+      <div class="review-details">
+
+        <h3 id="productName">Loading review...</h3>
+
+        <div id="reviewRating" class="review-rating"></div>
+
+        <div id="reviewText" class="review-text"></div>
+
+        <div id="reviewDate" class="review-date"></div>
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+
+        <button
+          type="button"
+          id="deleteButton"
+          class="btn-delete"
+          disabled
+        >
+          Confirm Delete
+        </button>
+
+        <a href="/review/retrieve/all" class="btn-cancel">
+          Cancel
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
+  </footer>
+
+  <script src="/review/delete/script.js"></script>
+
+</body>
+</html>
