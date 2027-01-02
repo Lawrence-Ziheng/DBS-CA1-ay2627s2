@@ -487,3 +487,63 @@ body {
   .filter-grid { grid-template-columns: 1fr; }
   .dashboard-main { padding: 16px; }
 }
+
+
+/* ── Sales Summary Enhancements ── */
+
+.dashboard-main {
+  min-width: 0;
+}
+
+.data-table {
+  min-width: 950px;
+}
+
+.data-table td.sales-value {
+  color: #2c7a7b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.summary-note {
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: #777;
+  line-height: 1.6;
+}
+
+.btn-search:disabled,
+.btn-export:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.data-table td.table-placeholder {
+  padding: 60px 20px;
+  text-align: center;
+  color: #888;
+}
+
+.sidebar-item.active {
+  cursor: default;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .page-title-bar {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+}

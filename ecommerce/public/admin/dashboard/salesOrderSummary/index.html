@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Admin Dashboard – HydroMax Shop</title>
-  <link rel="stylesheet" href="style.css"/>
+
+  <link rel="stylesheet"
+    href="/admin/dashboard/salesOrderSummary/style.css"/>
 </head>
 <body>
 
@@ -14,13 +17,18 @@
       <span class="nav-icon">💧</span>
       <span>HydroMax Shop</span>
     </div>
+
     <div class="nav-links">
-      <span class="nav-welcome">Admin: <strong id="navUsername">Admin</strong></span>
-      <button class="btn-logout" onclick="logout()">Logout</button>
+      <span class="nav-welcome">
+        Admin: <strong id="navUsername">Admin</strong>
+      </span>
+
+      <button class="btn-logout" onclick="logout()">
+        Logout
+      </button>
     </div>
   </nav>
 
-  <!-- Page Layout -->
   <div class="dashboard-layout">
 
     <!-- Sidebar -->
@@ -29,106 +37,89 @@
         <span class="sidebar-icon">🏠</span>
         <span>Dashboard Menu</span>
       </div>
+
       <ul class="sidebar-menu">
         <li class="sidebar-item active">
           <span class="sidebar-item-icon">📊</span>
           <span>Sales Order Summary</span>
         </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">📦</span>
-          <span>Products</span>
-        </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">👥</span>
-          <span>Members</span>
-        </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">🛒</span>
-          <span>Orders</span>
-        </li>
       </ul>
     </aside>
 
-    <!-- Main Dashboard Content -->
+    <!-- Main Content -->
     <main class="dashboard-main">
 
       <!-- Page Title -->
       <div class="page-title-bar">
         <div>
-          <h1 class="page-title">Sales Order Summary</h1>
-          <p class="page-subtitle">Filter, sort and analyse sales data across all orders</p>
-        </div>
-        <div class="title-actions">
-          <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
-        </div>
-      </div>
+          <h1 class="page-title">
+            Sales Order Summary
+          </h1>
 
-      <!-- Summary Stat Cards -->
-      <div class="stat-cards">
-        <div class="stat-card">
-          <div class="stat-icon" style="background:#e8f4fd;">📋</div>
-          <div class="stat-info">
-            <div class="stat-value" id="statTotalOrders">–</div>
-            <div class="stat-label">Total Orders</div>
-          </div>
+          <p class="page-subtitle">
+            Analyse completed sales orders by product,
+            customer demographics and date range.
+          </p>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon" style="background:#d4edda;">💰</div>
-          <div class="stat-info">
-            <div class="stat-value" id="statTotalRevenue">–</div>
-            <div class="stat-label">Total Revenue</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon" style="background:#fff3cd;">👤</div>
-          <div class="stat-info">
-            <div class="stat-value" id="statTotalCustomers">–</div>
-            <div class="stat-label">Customers</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon" style="background:#f8d7da;">📈</div>
-          <div class="stat-info">
-            <div class="stat-value" id="statAvgOrder">–</div>
-            <div class="stat-label">Avg Order Value</div>
-          </div>
+
+        <div class="title-actions">
+          <button
+            id="exportButton"
+            class="btn-export"
+            onclick="exportCSV()"
+            disabled>
+            ⬇ Export CSV
+          </button>
         </div>
       </div>
 
       <!-- Filter Panel -->
       <div class="filter-panel">
+
         <div class="filter-panel-header">
           <h2 class="filter-panel-title">
-            <span>🔍</span> Filter &amp; Sort
+            🔍 Filter &amp; Sort
           </h2>
-          <button class="btn-reset" onclick="resetFilters()">↺ Reset Filters</button>
+
+          <button
+            class="btn-reset"
+            onclick="resetFilters()">
+            ↺ Reset Filters
+          </button>
         </div>
 
         <div class="filter-grid">
 
           <!-- Start Date -->
           <div class="filter-group">
-            <label class="filter-label">Start Date</label>
+            <label class="filter-label" for="startDate">
+              Start Date
+            </label>
+
             <input
               type="date"
               id="startDate"
-              class="filter-input"
-            />
+              class="filter-input"/>
           </div>
 
           <!-- End Date -->
           <div class="filter-group">
-            <label class="filter-label">End Date</label>
+            <label class="filter-label" for="endDate">
+              End Date
+            </label>
+
             <input
               type="date"
               id="endDate"
-              class="filter-input"
-            />
+              class="filter-input"/>
           </div>
 
           <!-- Product Category -->
           <div class="filter-group">
-            <label class="filter-label">Product Category</label>
+            <label class="filter-label" for="productCategory">
+              Product Category
+            </label>
+
             <select id="productCategory" class="filter-input">
               <option value="">All Categories</option>
               <option value="Classic Bottle">Classic Bottle</option>
@@ -147,20 +138,12 @@
             </select>
           </div>
 
-          <!-- Sort By -->
+          <!-- Gender -->
           <div class="filter-group">
-            <label class="filter-label">Sort By</label>
-            <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
-              <option value="customer_name">Customer Name (A–Z)</option>
-              <option value="status">Status</option>
-            </select>
-          </div>
+            <label class="filter-label" for="genderFilter">
+              Gender
+            </label>
 
-          <!-- Gender (bonus filter) -->
-          <div class="filter-group">
-            <label class="filter-label">Gender</label>
             <select id="genderFilter" class="filter-input">
               <option value="">All Genders</option>
               <option value="M">Male</option>
@@ -168,74 +151,146 @@
             </select>
           </div>
 
-          <!-- Status Filter -->
+          <!-- Minimum Age -->
           <div class="filter-group">
-            <label class="filter-label">Order Status</label>
-            <select id="statusFilter" class="filter-input">
-              <option value="">All Statuses</option>
-              <option value="COMPLETED">Completed</option>
-              <option value="PACKING">Packing</option>
-              <option value="CANCELLED">Cancelled</option>
+            <label class="filter-label" for="minAge">
+              Minimum Age
+            </label>
+
+            <input
+              type="number"
+              id="minAge"
+              class="filter-input"
+              placeholder="No minimum"/>
+          </div>
+
+          <!-- Maximum Age -->
+          <div class="filter-group">
+            <label class="filter-label" for="maxAge">
+              Maximum Age
+            </label>
+
+            <input
+              type="number"
+              id="maxAge"
+              class="filter-input"
+              placeholder="No maximum"/>
+          </div>
+
+          <!-- Sort By -->
+          <div class="filter-group">
+            <label class="filter-label" for="sortBy">
+              Sort By
+            </label>
+
+            <select id="sortBy" class="filter-input">
+
+              <option value="total_sales">
+                Estimated Sales (Highest First)
+              </option>
+
+              <option value="total_quantity">
+                Total Quantity (Highest First)
+              </option>
+
+              <option value="total_orders">
+                Total Orders (Highest First)
+              </option>
+
+              <option value="total_customers">
+                Total Customers (Highest First)
+              </option>
+
+              <option value="latest_order_date">
+                Latest Order Date
+              </option>
+
             </select>
           </div>
 
         </div>
 
-        <!-- Search Button -->
         <div class="filter-actions">
-          <button class="btn-search" onclick="loadSummary()">
+          <button
+            id="searchButton"
+            class="btn-search"
+            onclick="loadSummary()">
             🔍 Search
           </button>
         </div>
+
       </div>
 
       <!-- Message -->
-      <div id="message" class="message hidden"></div>
+      <div
+        id="message"
+        class="message hidden"
+        role="status"
+        aria-live="polite">
+      </div>
 
       <!-- Results Table -->
       <div class="table-panel">
+
         <div class="table-panel-header">
-          <h2 class="table-panel-title">📋 Results</h2>
-          <span class="table-count" id="resultCount">No data loaded</span>
+          <h2 class="table-panel-title">
+            📋 Sales Summary Results
+          </h2>
+
+          <span class="table-count" id="resultCount">
+            No data loaded
+          </span>
         </div>
 
         <div class="table-wrapper">
+
           <table class="data-table" id="summaryTable">
+
             <thead>
               <tr>
-                <th>Order ID</th>
-                <th>Order Date</th>
-                <th>Customer Name</th>
-                <th>Gender</th>
+                <th>Product ID</th>
                 <th>Product Name</th>
                 <th>Category</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>Total Amount</th>
-                <th>Status</th>
+                <th>Total Orders</th>
+                <th>Total Customers</th>
+                <th>Total Quantity</th>
+                <th>Estimated Sales</th>
+                <th>Latest Order Date</th>
               </tr>
             </thead>
+
             <tbody id="summaryTableBody">
               <tr>
-                <td colspan="10" class="table-placeholder">
-                  <div class="placeholder-content">
-                    <div class="placeholder-icon">📊</div>
-                    <p>Use the filters above and click <strong>Search</strong> to load data.</p>
-                  </div>
+                <td colspan="8" class="table-placeholder">
+                  Loading sales summary...
                 </td>
               </tr>
             </tbody>
+
           </table>
+
         </div>
       </div>
+
+      <p class="summary-note">
+        Only completed orders are included.
+        Estimated sales are calculated using the current
+        product unit price.
+        Customer age is based on the current date.
+      </p>
 
     </main>
   </div>
 
   <footer class="footer">
-    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1 · Admin Panel</p>
+    <p>
+      © 2027 HydroMax Shop · ST0525 Database Systems CA1 · Admin Panel
+    </p>
   </footer>
 
-  <script src="script.js"></script>
+  <script
+    src="/admin/dashboard/salesOrderSummary/script.js">
+  </script>
+
 </body>
 </html>
